@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THAI SCRIPT HUB - ศูนย์รวมสคริปต์ Roblox</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Kanit', sans-serif;
+      background-color: #090d16;
+      color: #f1f5f9;
+    }
+    code, pre, .font-mono {
+      font-family: 'Fira Code', monospace;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2">
+      <!-- Logo -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 font-bold text-white text-lg">
+          ⚡
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-bold tracking-wide bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+            THAI SCRIPT HUB
+          </h1>
+          <div class="flex items-center gap-2 text-[11px] text-slate-400">
+            <span class="inline-flex items-center gap-1 text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              ออนไลน์ <strong id="navOnlineCount">1</strong> คน
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- User & Admin Controls -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- Current Role Badge -->
+        <div id="roleBadgeContainer" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs">
+          <span id="currentUserRoleIcon">👤</span>
+          <span id="currentUserName" class="font-medium text-slate-200 max-w-[90px] truncate">GuestPlayer</span>
+          <span id="currentUserRoleTag" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-400">MEMBER</span>
+        </div>
+
+        <!-- Admin Only: Credits & Socials Button -->
+        <button id="btnOpenCredits" onclick="openCreditsModal()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-lg bg-pink-600/20 hover:bg-pink-600/30 border border-pink-500/40 text-pink-300 text-xs sm:text-sm font-medium transition">
+          🎬 <span>เครดิต & ช่อง</span>
+        </button>
+
+        <!-- Admin Only: Analytics Button -->
+        <button id="btnOpenStats" onclick="openStatsModal()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 text-xs sm:text-sm font-medium transition">
+          📊 <span>สถิติ</span>
+        </button>
+
+        <!-- Super Admin Only: Manage Roles Button -->
+        <button id="btnOpenRoles" onclick="openRoleModal()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 text-xs sm:text-sm font-medium transition">
+          👑 <span>จัดการยศ</span>
+        </button>
+
+        <!-- Admin Only: Post Script Button -->
+        <button id="btnOpenPost" onclick="openPostModal()" class="hidden items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-emerald-600/20 transition">
+          + <span>โพสต์สคริปต์</span>
+        </button>
+
+        <!-- Login / Switch Account Button -->
+        <button onclick="openAuthModal()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition">
+          🔐 แอดมิน / บัญชี
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6">
+
+    <!-- Search & AI Finder Section -->
+    <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-6 mb-6 shadow-xl">
+      <div class="max-w-3xl mx-auto text-center mb-4">
+        <h2 class="text-lg sm:text-2xl font-bold text-white mb-1">ค้นหาสคริปต์ Roblox ฟรี & อัปเดตล่าสุด</h2>
+        <p class="text-xs sm:text-sm text-slate-400">ค้นหาสคริปต์จากคลังทั้งหมด หรือกด <span class="text-cyan-400 font-medium">✨ AI ค้นหาสคริปต์</span> เพื่อดึงรายการเพิ่มเติมขึ้นมาโชว์หลายตัว</p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 max-w-3xl mx-auto">
+        <div class="relative flex-1">
+          <input
+            type="text"
+            id="searchInput"
+            oninput="filterScripts()"
+            placeholder="พิมพ์ชื่อแมพ หรือความสามารถ เช่น Blox Fruits, Auto Farm, Blade Ball, Fisch..."
+            class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white placeholder-slate-500"
+          />
+          <span class="absolute left-3.5 top-3.5 text-slate-400">🔍</span>
+        </div>
+        <button
+          onclick="triggerAISearch()"
+          class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-cyan-600/20 flex items-center justify-center gap-2 transition shrink-0"
+        >
+          <span>✨ AI ค้นหาสคริปต์</span>
+        </button>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="flex items-center gap-2 overflow-x-auto pt-4 pb-1 max-w-3xl mx-auto" id="categoryBar">
+        <button onclick="setCategory('ALL')" data-cat="ALL" class="cat-btn active px-3.5 py-1.5 rounded-full text-xs font-medium bg-emerald-600 text-white whitespace-nowrap transition">ทั้งหมด</button>
+        <button onclick="setCategory('Blox Fruits')" data-cat="Blox Fruits" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition">Blox Fruits</button>
+        <button onclick="setCategory('Blade Ball')" data-cat="Blade Ball" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition">Blade Ball</button>
+        <button onclick="setCategory('The Strongest Battlegrounds')" data-cat="The Strongest Battlegrounds" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition">TSB / ต่อสู้</button>
+        <button onclick="setCategory('Universal / ทั่วไป')" data-cat="Universal / ทั่วไป" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition">Universal / ทั่วไป</button>
+      </div>
+    </section>
+
+    <!-- AI Search Result Panel -->
+    <section id="aiResultSection" class="hidden mb-8 bg-gradient-to-b from-cyan-950/40 to-slate-900/90 border border-cyan-500/40 rounded-2xl p-4 sm:p-6 shadow-xl">
+      <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-cyan-500/20">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🤖</span>
+          <div>
+            <h3 class="font-bold text-cyan-300 text-sm sm:text-base">ผลลัพธ์จาก AI Script Finder (แสดงหลายรายการ)</h3>
+            <p id="aiQueryLabel" class="text-xs text-slate-400">กำลังค้นหา...</p>
+          </div>
+        </div>
+        <button onclick="closeAISection()" class="text-slate-400 hover:text-white text-sm px-2.5 py-1 rounded-lg bg-slate-800">ปิด ✕</button>
+      </div>
+      <div id="aiResultList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Scripts Grid Header -->
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+        <span>📜 สคริปต์ทั้งหมดในระบบ</span>
+        <span id="scriptCountBadge" class="px-2 py-0.5 rounded-full text-xs bg-slate-800 text-emerald-
